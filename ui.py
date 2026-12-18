@@ -103,6 +103,9 @@ class TrainerWindow(QMainWindow):
         self.value.setPlaceholderText("Точное текущее значение, например 125")
         self.kind = QComboBox()
         self.kind.addItems(list(FORMATS))
+        self.scan_scope = QComboBox()
+        self.scan_scope.addItem("Вся читаемая память (до 1 ГБ)", "all")
+        self.scan_scope.addItem("Только EXE/DLL-модули", "modules")
         first = QPushButton("Первый поиск")
         first.setObjectName("Accent")
         first.clicked.connect(self.first_scan)
@@ -112,6 +115,7 @@ class TrainerWindow(QMainWindow):
         clear.clicked.connect(self.clear_results)
         scanrow.addWidget(self.value, 2)
         scanrow.addWidget(self.kind)
+        scanrow.addWidget(self.scan_scope)
         scanrow.addWidget(first)
         scanrow.addWidget(refine)
         scanrow.addWidget(clear)
@@ -198,7 +202,7 @@ class TrainerWindow(QMainWindow):
         layout = QVBoxLayout(page)
         label = QLabel(
             "Universal Game Trainer — инструмент для одиночных офлайн-игр.\n\n"
-            "Сканер ищет точные значения только в загруженных EXE/DLL-модулях. Он пока не сканирует произвольную память кучи и не распознаёт автоматически игровые переменные Unity/Unreal. Поэтому часть значений не будет найдена.\n\n"
+            "Сканер ищет точные значения в загруженных EXE/DLL-модулях или во всей доступной для чтения памяти процесса (лимит 1 ГБ за проход). Поиск по всей памяти может занять время; адреса динамических объектов могут меняться после перезапуска игры. Автоматического распознавания игровых переменных Unity/Unreal нет.\n\n"
             "Менеджер сохранений ищет распространённые папки Windows, создаёт резервные копии и редактирует поддерживаемые текстовые форматы. Бинарные и зашифрованные сейвы требуют отдельного анализа формата игры.\n\n"
             "Используйте только в одиночных офлайн-играх. Не подключайтесь к онлайн-играм или процессам с античитом. Перед изменениями проверяйте выбранный файл и сохраняйте резервные копии."
         )
@@ -238,7 +242,7 @@ class TrainerWindow(QMainWindow):
             self.status.setText(f"● Подключено: PID {pid}")
             self.status.setStyleSheet("color:#65d69a;font-weight:600;")
             self.clear_results()
-            QMessageBox.information(self, "Подключено", f"Подключение к PID {pid} выполнено. Доступны только читаемые загруженные модули.")
+            QMessageBox.information(self, "Подключено", f"Подключение к PID {pid} выполнено. Можно выбрать сканирование модулей или читаемой памяти процесса.")
         except Exception as exc:
             QMessageBox.critical(self, "Ошибка подключения", str(exc))
 
@@ -267,7 +271,7 @@ class TrainerWindow(QMainWindow):
 
     def first_scan(self):
         try:
-            rows = self.scanner.first_scan(self._parse_value(), self.kind.currentText())
+            rows = self.scanner.first_scan(self._parse_value(), self.kind.currentText(), self.scan_scope.currentData())
             self._show_results(rows)
         except Exception as exc:
             QMessageBox.warning(self, "Поиск не выполнен", str(exc))
