@@ -197,9 +197,9 @@ class TrainerWindow(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         label = QLabel(
-            "Universal Game Trainer — инструмент для одиночных офлайн-игр.\\n\\n"
-            "Сканер ищет точные значения только в загруженных EXE/DLL-модулях. Он пока не сканирует произвольную память кучи и не распознаёт автоматически игровые переменные Unity/Unreal. Поэтому часть значений не будет найдена.\\n\\n"
-            "Менеджер сохранений ищет распространённые папки Windows, создаёт резервные копии и редактирует поддерживаемые текстовые форматы. Бинарные и зашифрованные сейвы требуют отдельного анализа формата игры.\\n\\n"
+            "Universal Game Trainer — инструмент для одиночных офлайн-игр.\n\n"
+            "Сканер ищет точные значения только в загруженных EXE/DLL-модулях. Он пока не сканирует произвольную память кучи и не распознаёт автоматически игровые переменные Unity/Unreal. Поэтому часть значений не будет найдена.\n\n"
+            "Менеджер сохранений ищет распространённые папки Windows, создаёт резервные копии и редактирует поддерживаемые текстовые форматы. Бинарные и зашифрованные сейвы требуют отдельного анализа формата игры.\n\n"
             "Используйте только в одиночных офлайн-играх. Не подключайтесь к онлайн-играм или процессам с античитом. Перед изменениями проверяйте выбранный файл и сохраняйте резервные копии."
         )
         label.setWordWrap(True)
@@ -380,18 +380,18 @@ class TrainerWindow(QMainWindow):
             elif suffix == ".xml":
                 ET.fromstring(content)
         except (json.JSONDecodeError, ET.ParseError) as exc:
-            QMessageBox.warning(self, "Ошибка формата", f"Содержимое не прошло проверку JSON/XML:\\n{exc}")
+            QMessageBox.warning(self, "Ошибка формата", f"Содержимое не прошло проверку JSON/XML:\n{exc}")
             return
         answer = QMessageBox.question(
             self, "Подтверждение сохранения",
-            f"Перезаписать файл? Перед этим будет создана копия.\\n\\n{path}",
+            f"Перезаписать файл? Перед этим будет создана копия.\n\n{path}",
             QMessageBox.Yes | QMessageBox.No, QMessageBox.No
         )
         if answer != QMessageBox.Yes:
             return
         try:
             backup = write_text_save(path, content)
-            QMessageBox.information(self, "Сохранено", f"Файл обновлён.\\nРезервная копия:\\n{backup}")
+            QMessageBox.information(self, "Сохранено", f"Файл обновлён.\nРезервная копия:\n{backup}")
         except Exception as exc:
             QMessageBox.critical(self, "Ошибка сохранения", str(exc))
 
