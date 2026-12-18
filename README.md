@@ -1,6 +1,6 @@
 # Universal Game Trainer
 
-A Windows desktop utility for offline / single-player games. It provides a process picker, conservative module-memory value scanning, exact-value refinement, guarded writes to a selected address, and save-file discovery with backups.
+A Windows desktop utility for offline / single-player games. It provides a process picker, conservative module-memory value scanning, exact-value refinement, guarded writes to a selected address, and save-file discovery, text-save editing, and backups.
 
 > Best-effort memory editor, not a universal game-variable recognizer. It does not bypass anti-cheat, inject code, modify online sessions, or promise every value is writable. Many Unity/Unreal values live in managed heaps, encrypted saves, or server-authoritative state and will not be found by this initial scanner.
 
@@ -10,7 +10,9 @@ A Windows desktop utility for offline / single-player games. It provides a proce
 - Scan loaded process modules for exact int32, int64, float32, or float64 values.
 - Refine results after changing a value in-game.
 - Edit a selected address; writes require explicit confirmation.
-- Discover common save locations and create timestamped backups.
+- Discover common save locations and filter discovered files.
+- Read and edit JSON, INI, CFG, XML, and TXT saves (up to 2 MB) with a backup before each write.
+- Back up binary save files without pretending to decode game-specific formats.
 - No automatic mass-editing; back up saves before changing anything.
 
 ## Requirements
